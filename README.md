@@ -313,18 +313,18 @@ Golden sada `src/mcp_retrieval/data/golden_queries.json` (v1.2) má 60 dotazů: 
 .venv\Scripts\python -X utf8 -m mcp_retrieval.eval --perf --top-k 5 --json evals\results\perf_148.json
 ```
 
-Dataset `d3f0ffc8d8c4f000bfd6b724bebd7177e85d82b56f363b0adeed65e1fc3b7f73`, golden `fb8de3943922…` (v1.2). Data této veřejné kopie jsou sanitizovaným snapshotem v25 (148 entries / 125 rules): lokální cesty jsou generalizované, obsah záznamů beze změny — proto se SHA liší od interního workspace snapshotu (`ea7420b7…`).
+Dataset `9619b4b3eac37a8729e6cb3d22c238c97ba4f168639781e6c73d91dce41e2097`, golden `fb8de3943922…` (v1.2). Data této veřejné kopie jsou sanitizovaným snapshotem v25 (148 entries / 125 rules): lokální cesty jsou generalizované, obsah záznamů beze změny — proto se SHA liší od interního workspace snapshotu.
 
 | Metrika | Legacy (`legacy`) | Default | Δ |
 |---|---:|---:|---:|
-| Hits@5 | 42/58 | **56/58** | +14 |
-| MRR@5 | 0.6003 | **0.8454** | +0.2451 |
-| nDCG@5 | 0.5545 | **0.7837** | +0.2292 |
-| Recall@5 | 0.6020 | **0.8319** | +0.2299 |
-| Precision@5 | 0.1724 | **0.2345** | +0.0621 |
+| Hits@5 | 40/58 | **56/58** | +16 |
+| MRR@5 | 0.5934 | **0.8454** | +0.2520 |
+| nDCG@5 | 0.5412 | **0.7837** | +0.2425 |
+| Recall@5 | 0.5675 | **0.8319** | +0.2644 |
+| Precision@5 | 0.1655 | **0.2345** | +0.0690 |
 | Odpověditelné dotazy bez odpovědi | 7 | **0** | −7 |
 | Abstention gate accuracy | 0.8833 | **1.0000** | +0.1167 |
-| Selhání v top-5 / negativní kontrola | 16 | **2** | −14 |
+| Selhání v top-5 / negativní kontrola | 18 | **2** | −16 |
 
 `legacy` varianta se stejnými přepínači jako původní kód před optimalizacemi; plný záznam je v `evals/results/baseline_148.json` a `legacy_148.json`. Zbývající 2 selhání (`Q16-cs`, `Q16-en`) jsou zdokumentovaný otevřený golden label defect, ne retrieval chyba — detail v `evals/LABEL_AUDIT_2026-12-27.md`.
 
@@ -332,10 +332,10 @@ Dataset `d3f0ffc8d8c4f000bfd6b724bebd7177e85d82b56f363b0adeed65e1fc3b7f73`, gold
 
 | Varianta | MRR@5 | nDCG@5 | Recall@5 | Hits@5 | Odpověd. bez odpovědi | Selhání |
 |---|---:|---:|---:|---:|---:|---:|
-| `legacy` | 0.6003 | 0.5545 | 0.6020 | 42 | 7 | 16 |
+| `legacy` | 0.5934 | 0.5412 | 0.5675 | 40 | 7 | 18 |
 | `default` | **0.8454** | **0.7837** | **0.8319** | **56** | **0** | **2** |
 | `no_concepts` | 0.7167 | 0.6732 | 0.7371 | 50 | 1 | 8 |
-| `no_rule_signal` | 0.7144 | 0.6731 | 0.7399 | 50 | 0 | 8 |
+| `no_rule_signal` | 0.7075 | 0.6598 | 0.7055 | 48 | 0 | 10 |
 | `no_expansion` | 0.7181 | 0.6681 | 0.7284 | 50 | 1 | 8 |
 | `no_aliases` | 0.7937 | 0.7320 | 0.7802 | 53 | 3 | 5 |
 | `no_ids` | 0.8109 | 0.7492 | 0.7974 | 54 | 2 | 4 |
@@ -353,7 +353,7 @@ Dataset `d3f0ffc8d8c4f000bfd6b724bebd7177e85d82b56f363b0adeed65e1fc3b7f73`, gold
 
 `no_concepts` (jen rule signál) i `no_rule_signal` (jen koncepty) klesnou na 50/58 — obě vrstvy jsou komplementární. `rule_text` (vmíchání rule textu do dokumentů) metrika sníží a regrese Q1-en — proto zůstává omezený rule *signál*, ne inline text. `duplicate_expansion` a `keep_zero_fuzzy` zůstávají jako correctness guards. Indexace `provenance` do fulltextu metriky zhoršila, proto je provenance důkazní pole, ne ranking text.
 
-**Latence** (`evals/results/perf_148.json`, 10 cold loadů, 200 warm dotazů, `top_k=5`): cold load p50 **50.01 ms**, p95 **55.18 ms**; warm p50 **15.27 ms**, p95 **24.80 ms**; první lazy fallback dotaz **12.23 ms** (jednorázově). Návrhové gate: cold p95 < 100 ms, warm p95 < 50 ms — splněno.
+**Latence** (`evals/results/perf_148.json`, 10 cold loadů, 200 warm dotazů, `top_k=5`): cold load p50 **51.57 ms**, p95 **67.47 ms**; warm p50 **13.80 ms**, p95 **16.96 ms**; první lazy fallback dotaz **12.44 ms** (jednorázově). Návrhové gate: cold p95 < 100 ms, warm p95 < 50 ms — splněno.
 
 **Interpretace:** zisk není jen z jednoho parametru. Aliasy/ID přidávají přesné zásahy, hybridní diakritika pokrývá dotazy s diakritikou i bez ní, bilingvní konceptová expanze a omezený rule signál překlenují CZ/EN mezery, a stabilní kandidátní pole odstraňuje závislost pořadí na `top_k`. Retrieval metriky jsou oddělené od dopadu na SWE agenta; ten vyžaduje samostatný workflow eval.
 

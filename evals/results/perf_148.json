@@ -1,14 +1,14 @@
 {
   "entries": 148,
   "rules": 125,
-  "dataset_sha256": "d3f0ffc8d8c4f000bfd6b724bebd7177e85d82b56f363b0adeed65e1fc3b7f73",
+  "dataset_sha256": "9619b4b3eac37a8729e6cb3d22c238c97ba4f168639781e6c73d91dce41e2097",
   "cold_loads": 10,
-  "cold_p50_ms": 50.01,
-  "cold_p95_ms": 55.18,
-  "first_fallback_ms": 12.23,
+  "cold_p50_ms": 51.57,
+  "cold_p95_ms": 67.47,
+  "first_fallback_ms": 12.44,
   "warm_queries": 200,
   "top_k": 5,
-  "warm_p50_ms": 15.27,
-  "warm_p95_ms": 24.8,
-  "warm_max_ms": 64.04
+  "warm_p50_ms": 13.8,
+  "warm_p95_ms": 16.96,
+  "warm_max_ms": 34.27
 }
