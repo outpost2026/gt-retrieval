@@ -1,0 +1,749 @@
+{
+  "version": "1.2",
+  "description": "CZ/EN retrieval golden set: 50 legacy queries + targeted alias, ID, diacritics and abstention cases; v1.1 documents verified label/translation defects.",
+  "label_audit": {
+    "date": "2026-12-27",
+    "baseline_version": "1.0",
+    "baseline_sha256": "96b2b422e19e904b6014443eb8f6a115ef575b3321b82319951d55bed4b7948d",
+    "evidence": "evals/LABEL_AUDIT_2026-12-27.md",
+    "corrections": [
+      {
+        "id": "Q12-cs",
+        "field": "query",
+        "from": "platba za scraping portaly",
+        "to": "scraping platovych udaju z portalu",
+        "reason": "Mistranslation of Q12-en 'salary scraping from portals' ('platba' = payment, not salary); expected GT-031/GT-095 (P16/P80 salary parsing/extraction) is correct."
+      },
+      {
+        "id": "Q13-cs",
+        "field": "query",
+        "from": "kognitivni preteceni pri debugovani",
+        "to": "kognitivni pretizeni pri debugovani",
+        "reason": "Typo: 'preteceni' (overflow) vs 'pretizeni' (overload), matching Q13-en 'cognitive overload during debugging' and GT-GCP-005."
+      },
+      {
+        "id": "Q23-cs",
+        "field": "expected",
+        "from": [
+          "GT-045"
+        ],
+        "to": [
+          "GT-119"
+        ],
+        "reason": "GT-045 is Cerebras message.content=None (same defect as Q15); token clipping of an LLM message is GT-119 / P31 (LLM_MAX_TOKENS, finish_reason=length, empty content), ranked #2 for this query."
+      },
+      {
+        "id": "Q23-en",
+        "field": "expected",
+        "from": [
+          "GT-045"
+        ],
+        "to": [
+          "GT-119"
+        ],
+        "reason": "Same mislabeled expected id as Q23-cs; GT-119 / P31 ranked #3. Previous pass on GT-045 was a false positive from lexical overlap on 'message'."
+      }
+    ],
+    "open": [
+      {
+        "ids": [
+          "Q16-cs",
+          "Q16-en"
+        ],
+        "issue": "expected GT-GCP-001 (GCP 403 auth, already covered by Q8-cs/en) does not match 'inaccessible filesystem test'; actual catalog entry is GT-GCP-004 / P-GCP-04 (read-only root FS in Cloud Functions), but current BM25 does not surface it in top 10. Requires author decision: relabel + add read-only FS concept coverage, or add a new canonical entry."
+      }
+    ],
+    "publication_sanitization": {
+      "date": "2026-12-27",
+      "change": "source provenance strings generalized for the standalone/public copy (legacy benchmark repo name replaced); queries and expected ids unchanged from v1.1."
+    }
+  },
+  "queries": [
+    {
+      "id": "Q1-cs",
+      "query": "timeout v MCP serveru",
+      "lang": "cs",
+      "type": "keyword",
+      "answerable": true,
+      "expected": [
+        "GT-001",
+        "GT-002",
+        "GT-005"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q1"
+    },
+    {
+      "id": "Q1-en",
+      "query": "timeout in MCP server",
+      "lang": "en",
+      "type": "keyword",
+      "answerable": true,
+      "expected": [
+        "GT-001",
+        "GT-002",
+        "GT-005"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q1"
+    },
+    {
+      "id": "Q2-cs",
+      "query": "encoding problem na Windows",
+      "lang": "cs",
+      "type": "domain-specific",
+      "answerable": true,
+      "expected": [
+        "GT-008",
+        "GT-031",
+        "GT-080",
+        "GT-095"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q2"
+    },
+    {
+      "id": "Q2-en",
+      "query": "encoding issue on Windows",
+      "lang": "en",
+      "type": "domain-specific",
+      "answerable": true,
+      "expected": [
+        "GT-008",
+        "GT-031",
+        "GT-080",
+        "GT-095"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q2"
+    },
+    {
+      "id": "Q3-cs",
+      "query": "cache invalidace po zmene kodu",
+      "lang": "cs",
+      "type": "semantic",
+      "answerable": true,
+      "expected": [
+        "GT-074",
+        "GT-050"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q3"
+    },
+    {
+      "id": "Q3-en",
+      "query": "cache invalidation after code change",
+      "lang": "en",
+      "type": "semantic",
+      "answerable": true,
+      "expected": [
+        "GT-074",
+        "GT-050"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q3"
+    },
+    {
+      "id": "Q4-cs",
+      "query": "Playwright cookie expirace",
+      "lang": "cs",
+      "type": "exact-match",
+      "answerable": true,
+      "expected": [
+        "GT-026"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q4"
+    },
+    {
+      "id": "Q4-en",
+      "query": "Playwright cookie expiry",
+      "lang": "en",
+      "type": "exact-match",
+      "answerable": true,
+      "expected": [
+        "GT-026"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q4"
+    },
+    {
+      "id": "Q5-cs",
+      "query": "LLM provider cascade mlceni",
+      "lang": "cs",
+      "type": "multi-field",
+      "answerable": true,
+      "expected": [
+        "GT-047"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q5"
+    },
+    {
+      "id": "Q5-en",
+      "query": "LLM provider cascade silence",
+      "lang": "en",
+      "type": "multi-field",
+      "answerable": true,
+      "expected": [
+        "GT-047"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q5"
+    },
+    {
+      "id": "Q6-cs",
+      "query": "subprocess timeout vs client timeout",
+      "lang": "cs",
+      "type": "technical-relation",
+      "answerable": true,
+      "expected": [
+        "GT-002",
+        "GT-003"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q6"
+    },
+    {
+      "id": "Q6-en",
+      "query": "subprocess timeout versus client timeout",
+      "lang": "en",
+      "type": "technical-relation",
+      "answerable": true,
+      "expected": [
+        "GT-002",
+        "GT-003"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q6"
+    },
+    {
+      "id": "Q7-cs",
+      "query": "JSON defenzivni parsovani",
+      "lang": "cs",
+      "type": "cross-server",
+      "answerable": true,
+      "expected": [
+        "GT-004",
+        "GT-031"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q7"
+    },
+    {
+      "id": "Q7-en",
+      "query": "JSON defensive parsing",
+      "lang": "en",
+      "type": "cross-server",
+      "answerable": true,
+      "expected": [
+        "GT-004",
+        "GT-031"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q7"
+    },
+    {
+      "id": "Q8-cs",
+      "query": "GCP 403 autentizace",
+      "lang": "cs",
+      "type": "domain-specific",
+      "answerable": true,
+      "expected": [
+        "GT-GCP-001"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q8"
+    },
+    {
+      "id": "Q8-en",
+      "query": "GCP 403 authentication",
+      "lang": "en",
+      "type": "domain-specific",
+      "answerable": true,
+      "expected": [
+        "GT-GCP-001"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q8"
+    },
+    {
+      "id": "Q9-cs",
+      "query": "ruff fix smazal importy",
+      "lang": "cs",
+      "type": "tool-specific",
+      "answerable": true,
+      "expected": [
+        "GT-078"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q9"
+    },
+    {
+      "id": "Q9-en",
+      "query": "ruff fix deleted imports",
+      "lang": "en",
+      "type": "tool-specific",
+      "answerable": true,
+      "expected": [
+        "GT-078"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q9"
+    },
+    {
+      "id": "Q10-cs",
+      "query": "data correctness LLM prompt",
+      "lang": "cs",
+      "type": "complex-semantic",
+      "answerable": true,
+      "expected": [
+        "GT-079",
+        "GT-059"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q10"
+    },
+    {
+      "id": "Q10-en",
+      "query": "data correctness in LLM prompt",
+      "lang": "en",
+      "type": "complex-semantic",
+      "answerable": true,
+      "expected": [
+        "GT-079",
+        "GT-059"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q10"
+    },
+    {
+      "id": "Q11-cs",
+      "query": "paralelizace vicesmerove operace",
+      "lang": "cs",
+      "type": "rule-based",
+      "answerable": true,
+      "expected": [
+        "GT-001"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q11"
+    },
+    {
+      "id": "Q11-en",
+      "query": "parallelization of multi-target operations",
+      "lang": "en",
+      "type": "rule-based",
+      "answerable": true,
+      "expected": [
+        "GT-001"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q11"
+    },
+    {
+      "id": "Q12-cs",
+      "query": "scraping platovych udaju z portalu",
+      "lang": "cs",
+      "type": "semantic",
+      "answerable": true,
+      "expected": [
+        "GT-031",
+        "GT-095"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q12"
+    },
+    {
+      "id": "Q12-en",
+      "query": "salary scraping from portals",
+      "lang": "en",
+      "type": "semantic",
+      "answerable": true,
+      "expected": [
+        "GT-031",
+        "GT-095"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q12"
+    },
+    {
+      "id": "Q13-cs",
+      "query": "kognitivni pretizeni pri debugovani",
+      "lang": "cs",
+      "type": "cognitive",
+      "answerable": true,
+      "expected": [
+        "GT-GCP-005"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q13"
+    },
+    {
+      "id": "Q13-en",
+      "query": "cognitive overload during debugging",
+      "lang": "en",
+      "type": "cognitive",
+      "answerable": true,
+      "expected": [
+        "GT-GCP-005"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q13"
+    },
+    {
+      "id": "Q14-cs",
+      "query": "git lock contention",
+      "lang": "cs",
+      "type": "exact-match",
+      "answerable": true,
+      "expected": [
+        "GT-003"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q14"
+    },
+    {
+      "id": "Q14-en",
+      "query": "git lock contention",
+      "lang": "en",
+      "type": "exact-match",
+      "answerable": true,
+      "expected": [
+        "GT-003"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q14"
+    },
+    {
+      "id": "Q15-cs",
+      "query": "LLM response nema content field",
+      "lang": "cs",
+      "type": "api-specific",
+      "answerable": true,
+      "expected": [
+        "GT-045"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q15"
+    },
+    {
+      "id": "Q15-en",
+      "query": "LLM response missing content field",
+      "lang": "en",
+      "type": "api-specific",
+      "answerable": true,
+      "expected": [
+        "GT-045"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q15"
+    },
+    {
+      "id": "Q16-cs",
+      "query": "testy nepristupneho filesystemu",
+      "lang": "cs",
+      "type": "infrastructure",
+      "answerable": true,
+      "expected": [
+        "GT-GCP-001"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q16"
+    },
+    {
+      "id": "Q16-en",
+      "query": "inaccessible filesystem test",
+      "lang": "en",
+      "type": "infrastructure",
+      "answerable": true,
+      "expected": [
+        "GT-GCP-001"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q16"
+    },
+    {
+      "id": "Q17-cs",
+      "query": "opakovana analyza Stockfish",
+      "lang": "cs",
+      "type": "performance",
+      "answerable": true,
+      "expected": [
+        "GT-050"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q17"
+    },
+    {
+      "id": "Q17-en",
+      "query": "repeated Stockfish analysis",
+      "lang": "en",
+      "type": "performance",
+      "answerable": true,
+      "expected": [
+        "GT-050"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q17"
+    },
+    {
+      "id": "Q18-cs",
+      "query": "browser automation chyba",
+      "lang": "cs",
+      "type": "tool-specific",
+      "answerable": true,
+      "expected": [
+        "GT-015"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q18"
+    },
+    {
+      "id": "Q18-en",
+      "query": "browser automation error",
+      "lang": "en",
+      "type": "tool-specific",
+      "answerable": true,
+      "expected": [
+        "GT-015"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q18"
+    },
+    {
+      "id": "Q19-cs",
+      "query": "vykon opakovane operace",
+      "lang": "cs",
+      "type": "semantic",
+      "answerable": true,
+      "expected": [
+        "GT-050",
+        "GT-001"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q19"
+    },
+    {
+      "id": "Q19-en",
+      "query": "performance of repeated operations",
+      "lang": "en",
+      "type": "semantic",
+      "answerable": true,
+      "expected": [
+        "GT-050",
+        "GT-001"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q19"
+    },
+    {
+      "id": "Q20-cs",
+      "query": "formatovani cisla platy",
+      "lang": "cs",
+      "type": "data-quality",
+      "answerable": true,
+      "expected": [
+        "GT-031",
+        "GT-095"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q20"
+    },
+    {
+      "id": "Q20-en",
+      "query": "salary number formatting",
+      "lang": "en",
+      "type": "data-quality",
+      "answerable": true,
+      "expected": [
+        "GT-031",
+        "GT-095"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q20"
+    },
+    {
+      "id": "Q21-cs",
+      "query": "subprocess pipe data ztrata",
+      "lang": "cs",
+      "type": "technical",
+      "answerable": true,
+      "expected": [
+        "GT-011"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q21"
+    },
+    {
+      "id": "Q21-en",
+      "query": "subprocess pipe data loss",
+      "lang": "en",
+      "type": "technical",
+      "answerable": true,
+      "expected": [
+        "GT-011"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q21"
+    },
+    {
+      "id": "Q22-cs",
+      "query": "attr default skryva chyby",
+      "lang": "cs",
+      "type": "semantic",
+      "answerable": true,
+      "expected": [
+        "GT-079",
+        "GT-059"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q22"
+    },
+    {
+      "id": "Q22-en",
+      "query": "attr default hides errors",
+      "lang": "en",
+      "type": "semantic",
+      "answerable": true,
+      "expected": [
+        "GT-079",
+        "GT-059"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q22"
+    },
+    {
+      "id": "Q23-cs",
+      "query": "token vyrezavani zpravy LLM",
+      "lang": "cs",
+      "type": "technical",
+      "answerable": true,
+      "expected": [
+        "GT-119"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q23"
+    },
+    {
+      "id": "Q23-en",
+      "query": "token clipping LLM message",
+      "lang": "en",
+      "type": "technical",
+      "answerable": true,
+      "expected": [
+        "GT-119"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q23"
+    },
+    {
+      "id": "Q24-cs",
+      "query": "git read only operace pomala",
+      "lang": "cs",
+      "type": "performance",
+      "answerable": true,
+      "expected": [
+        "GT-003"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q24"
+    },
+    {
+      "id": "Q24-en",
+      "query": "git read-only operation slow",
+      "lang": "en",
+      "type": "performance",
+      "answerable": true,
+      "expected": [
+        "GT-003"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q24"
+    },
+    {
+      "id": "Q25-cs",
+      "query": "AI state soubor poskozeny",
+      "lang": "cs",
+      "type": "data-integrity",
+      "answerable": true,
+      "expected": [
+        "GT-004"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q25"
+    },
+    {
+      "id": "Q25-en",
+      "query": "AI state file corrupted",
+      "lang": "en",
+      "type": "data-integrity",
+      "answerable": true,
+      "expected": [
+        "GT-004"
+      ],
+      "source": "legacy:<mirror-repo>/data/test_queries.json#Q25"
+    },
+    {
+      "id": "alias-cnc-001",
+      "query": "CNC-001",
+      "lang": "en",
+      "type": "alias",
+      "answerable": true,
+      "expected": [
+        "GT-001"
+      ],
+      "source": "gt_full.jsonl#GT-001.aliases"
+    },
+    {
+      "id": "alias-jobs-033",
+      "query": "JOBS-033",
+      "lang": "en",
+      "type": "alias",
+      "answerable": true,
+      "expected": [
+        "GT-040"
+      ],
+      "source": "gt_full.jsonl#GT-040.aliases"
+    },
+    {
+      "id": "alias-lnkd-007",
+      "query": "LNKD-007",
+      "lang": "en",
+      "type": "alias",
+      "answerable": true,
+      "expected": [
+        "GT-015"
+      ],
+      "source": "gt_full.jsonl#GT-015.aliases"
+    },
+    {
+      "id": "id-gt-013",
+      "query": "GT-013",
+      "lang": "en",
+      "type": "id",
+      "answerable": true,
+      "expected": [
+        "GT-013"
+      ],
+      "source": "gt_full.jsonl#GT-013.id"
+    },
+    {
+      "id": "id-gt-gcp-001",
+      "query": "GT-GCP-001",
+      "lang": "en",
+      "type": "id",
+      "answerable": true,
+      "expected": [
+        "GT-GCP-001"
+      ],
+      "source": "gt_full.jsonl#GT-GCP-001.id"
+    },
+    {
+      "id": "diacritics-cache-change",
+      "query": "cache invalidace po změně kódu",
+      "lang": "cs",
+      "type": "diacritics",
+      "answerable": true,
+      "expected": [
+        "GT-074",
+        "GT-050"
+      ],
+      "source": "legacy:Q3 with Czech diacritics"
+    },
+    {
+      "id": "diacritics-encoding-problem",
+      "query": "encoding problém na Windows",
+      "lang": "cs",
+      "type": "diacritics",
+      "answerable": true,
+      "expected": [
+        "GT-008",
+        "GT-031",
+        "GT-080",
+        "GT-095"
+      ],
+      "source": "legacy:Q2 with Czech diacritics"
+    },
+    {
+      "id": "diacritics-cognitive-overload",
+      "query": "kognitivní přetížení při debugování",
+      "lang": "cs",
+      "type": "diacritics",
+      "answerable": true,
+      "expected": [
+        "GT-GCP-005"
+      ],
+      "source": "legacy:Q13 with Czech diacritics"
+    },
+    {
+      "id": "unanswerable-quantum",
+      "query": "kvantová chromodynamika",
+      "lang": "cs",
+      "type": "unanswerable",
+      "answerable": false,
+      "expected": [],
+      "source": "negative control: no catalog overlap"
+    },
+    {
+      "id": "unanswerable-exoplanet",
+      "query": "exoplanet orbital resonance",
+      "lang": "en",
+      "type": "unanswerable",
+      "answerable": false,
+      "expected": [],
+      "source": "negative control: no catalog overlap"
+    }
+  ]
+}

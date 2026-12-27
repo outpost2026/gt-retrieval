@@ -1,0 +1,469 @@
+{
+  "golden_version": "1.2",
+  "golden_sha256": "fb8de39439222f10d45c9862a2d7f107db32af087cafa0015393be31839dbfac",
+  "dataset_sha256": "d3f0ffc8d8c4f000bfd6b724bebd7177e85d82b56f363b0adeed65e1fc3b7f73",
+  "top_k": 10,
+  "variants": {
+    "legacy": {
+      "overrides": {
+        "normalize_diacritics": false,
+        "diacritics_fallback": false,
+        "include_aliases": false,
+        "include_id": false,
+        "include_provenance": false,
+        "dedupe_expansion": false,
+        "exclude_zero_fuzzy": false,
+        "use_expansion": true,
+        "skip_unchanged_expansion": false,
+        "use_concepts": false,
+        "include_rule_text": false,
+        "use_rule_signal": false
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.6003,
+        "mrr@10": 0.6003,
+        "ndcg@5": 0.5545,
+        "ndcg@10": 0.5693,
+        "recall@5": 0.602,
+        "recall@10": 0.6351,
+        "precision@5": 0.1724,
+        "hits@5": 42,
+        "hits@10": 42,
+        "answerable_abstained": 7,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 0.8833,
+        "latency_p50_ms": 14.22,
+        "latency_p95_ms": 18.07
+      },
+      "failure_count": 16
+    },
+    "default": {
+      "overrides": {},
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8454,
+        "mrr@10": 0.8454,
+        "ndcg@5": 0.7837,
+        "ndcg@10": 0.7964,
+        "recall@5": 0.8319,
+        "recall@10": 0.8635,
+        "precision@5": 0.2345,
+        "hits@5": 56,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.74,
+        "latency_p95_ms": 16.69
+      },
+      "failure_count": 2
+    },
+    "always_normalize": {
+      "overrides": {
+        "diacritics_fallback": false
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8454,
+        "mrr@10": 0.8454,
+        "ndcg@5": 0.783,
+        "ndcg@10": 0.7957,
+        "recall@5": 0.8319,
+        "recall@10": 0.8635,
+        "precision@5": 0.2345,
+        "hits@5": 56,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.91,
+        "latency_p95_ms": 34.38
+      },
+      "failure_count": 2
+    },
+    "no_normalize": {
+      "overrides": {
+        "normalize_diacritics": false
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8454,
+        "mrr@10": 0.8454,
+        "ndcg@5": 0.7837,
+        "ndcg@10": 0.7964,
+        "recall@5": 0.8319,
+        "recall@10": 0.8635,
+        "precision@5": 0.2345,
+        "hits@5": 56,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.85,
+        "latency_p95_ms": 16.06
+      },
+      "failure_count": 2
+    },
+    "no_aliases": {
+      "overrides": {
+        "include_aliases": false
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.7937,
+        "mrr@10": 0.7937,
+        "ndcg@5": 0.732,
+        "ndcg@10": 0.7446,
+        "recall@5": 0.7802,
+        "recall@10": 0.8118,
+        "precision@5": 0.2241,
+        "hits@5": 53,
+        "hits@10": 53,
+        "answerable_abstained": 3,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 0.95,
+        "latency_p50_ms": 13.6,
+        "latency_p95_ms": 16.09
+      },
+      "failure_count": 5
+    },
+    "no_ids": {
+      "overrides": {
+        "include_id": false
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8109,
+        "mrr@10": 0.8109,
+        "ndcg@5": 0.7492,
+        "ndcg@10": 0.7618,
+        "recall@5": 0.7974,
+        "recall@10": 0.829,
+        "precision@5": 0.2276,
+        "hits@5": 54,
+        "hits@10": 54,
+        "answerable_abstained": 2,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 0.9667,
+        "latency_p50_ms": 13.55,
+        "latency_p95_ms": 33.99
+      },
+      "failure_count": 4
+    },
+    "no_expansion": {
+      "overrides": {
+        "use_expansion": false
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.7181,
+        "mrr@10": 0.722,
+        "ndcg@5": 0.6681,
+        "ndcg@10": 0.6828,
+        "recall@5": 0.7284,
+        "recall@10": 0.7687,
+        "precision@5": 0.2069,
+        "hits@5": 50,
+        "hits@10": 52,
+        "answerable_abstained": 1,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 0.9833,
+        "latency_p50_ms": 13.83,
+        "latency_p95_ms": 31.91
+      },
+      "failure_count": 8
+    },
+    "skip_unchanged_expansion": {
+      "overrides": {
+        "skip_unchanged_expansion": true
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8397,
+        "mrr@10": 0.8397,
+        "ndcg@5": 0.7796,
+        "ndcg@10": 0.7893,
+        "recall@5": 0.8319,
+        "recall@10": 0.8549,
+        "precision@5": 0.2345,
+        "hits@5": 56,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.46,
+        "latency_p95_ms": 15.93
+      },
+      "failure_count": 2
+    },
+    "duplicate_expansion": {
+      "overrides": {
+        "dedupe_expansion": false
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8368,
+        "mrr@10": 0.8368,
+        "ndcg@5": 0.7753,
+        "ndcg@10": 0.7842,
+        "recall@5": 0.8233,
+        "recall@10": 0.8463,
+        "precision@5": 0.231,
+        "hits@5": 56,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.75,
+        "latency_p95_ms": 17.4
+      },
+      "failure_count": 2
+    },
+    "keep_zero_fuzzy": {
+      "overrides": {
+        "exclude_zero_fuzzy": false
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8454,
+        "mrr@10": 0.8454,
+        "ndcg@5": 0.7837,
+        "ndcg@10": 0.7964,
+        "recall@5": 0.8319,
+        "recall@10": 0.8635,
+        "precision@5": 0.2345,
+        "hits@5": 56,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 14.14,
+        "latency_p95_ms": 33.68
+      },
+      "failure_count": 2
+    },
+    "index_provenance": {
+      "overrides": {
+        "include_provenance": true
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8368,
+        "mrr@10": 0.8368,
+        "ndcg@5": 0.7802,
+        "ndcg@10": 0.7938,
+        "recall@5": 0.8319,
+        "recall@10": 0.8635,
+        "precision@5": 0.2345,
+        "hits@5": 56,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.38,
+        "latency_p95_ms": 16.3
+      },
+      "failure_count": 2
+    },
+    "no_concepts": {
+      "overrides": {
+        "use_concepts": false
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.7167,
+        "mrr@10": 0.7209,
+        "ndcg@5": 0.6732,
+        "ndcg@10": 0.6947,
+        "recall@5": 0.7371,
+        "recall@10": 0.7945,
+        "precision@5": 0.2103,
+        "hits@5": 50,
+        "hits@10": 52,
+        "answerable_abstained": 1,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 0.9833,
+        "latency_p50_ms": 13.21,
+        "latency_p95_ms": 35.48
+      },
+      "failure_count": 8
+    },
+    "no_rule_signal": {
+      "overrides": {
+        "use_rule_signal": false
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.7144,
+        "mrr@10": 0.7192,
+        "ndcg@5": 0.6731,
+        "ndcg@10": 0.6992,
+        "recall@5": 0.7399,
+        "recall@10": 0.8075,
+        "precision@5": 0.2034,
+        "hits@5": 50,
+        "hits@10": 52,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.24,
+        "latency_p95_ms": 16.39
+      },
+      "failure_count": 8
+    },
+    "concepts": {
+      "overrides": {
+        "use_concepts": true
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8454,
+        "mrr@10": 0.8454,
+        "ndcg@5": 0.7837,
+        "ndcg@10": 0.7964,
+        "recall@5": 0.8319,
+        "recall@10": 0.8635,
+        "precision@5": 0.2345,
+        "hits@5": 56,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.28,
+        "latency_p95_ms": 16.15
+      },
+      "failure_count": 2
+    },
+    "rule_text": {
+      "overrides": {
+        "include_rule_text": true
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8172,
+        "mrr@10": 0.8194,
+        "ndcg@5": 0.7538,
+        "ndcg@10": 0.7665,
+        "recall@5": 0.8175,
+        "recall@10": 0.852,
+        "precision@5": 0.231,
+        "hits@5": 55,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.88,
+        "latency_p95_ms": 17.37
+      },
+      "failure_count": 3
+    },
+    "rule_signal": {
+      "overrides": {
+        "use_rule_signal": true
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8454,
+        "mrr@10": 0.8454,
+        "ndcg@5": 0.7837,
+        "ndcg@10": 0.7964,
+        "recall@5": 0.8319,
+        "recall@10": 0.8635,
+        "precision@5": 0.2345,
+        "hits@5": 56,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.7,
+        "latency_p95_ms": 16.37
+      },
+      "failure_count": 2
+    },
+    "concepts_rule_text": {
+      "overrides": {
+        "use_concepts": true,
+        "include_rule_text": true
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8172,
+        "mrr@10": 0.8194,
+        "ndcg@5": 0.7538,
+        "ndcg@10": 0.7665,
+        "recall@5": 0.8175,
+        "recall@10": 0.852,
+        "precision@5": 0.231,
+        "hits@5": 55,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 14.07,
+        "latency_p95_ms": 35.97
+      },
+      "failure_count": 3
+    },
+    "concepts_rule_signal": {
+      "overrides": {
+        "use_concepts": true,
+        "use_rule_signal": true
+      },
+      "summary": {
+        "queries": 60,
+        "answerable_queries": 58,
+        "unanswerable_queries": 2,
+        "mrr@5": 0.8454,
+        "mrr@10": 0.8454,
+        "ndcg@5": 0.7837,
+        "ndcg@10": 0.7964,
+        "recall@5": 0.8319,
+        "recall@10": 0.8635,
+        "precision@5": 0.2345,
+        "hits@5": 56,
+        "hits@10": 56,
+        "answerable_abstained": 0,
+        "unanswerable_abstained": 2,
+        "abstention_gate_accuracy": 1.0,
+        "latency_p50_ms": 13.49,
+        "latency_p95_ms": 16.37
+      },
+      "failure_count": 2
+    }
+  }
+}

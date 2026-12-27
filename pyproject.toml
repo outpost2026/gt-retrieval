@@ -1,0 +1,34 @@
+[project]
+name = "mcp-retrieval"
+version = "0.1.0"
+description = "MCP server pro GT postmortem retrieval — BM25 + SequenceMatcher + RRF"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "outpost2026" }]
+dependencies = [
+    "mcp[cli]>=1.27.0,<2",
+]
+
+[project.scripts]
+mcp-retrieval = "mcp_retrieval.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_retrieval"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src",
+    "tests",
+    "evals",
+    "README.md",
+    "LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

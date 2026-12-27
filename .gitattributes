@@ -1,0 +1,5 @@
+# Data artifacts are hashed by the drift guard (gt_meta.json: entries_sha256 /
+# rules_sha256). A CRLF checkout would change the hash and break the guard, so
+# pin the line ending for data files explicitly.
+*.jsonl text eol=lf
+*.json  text eol=lf
