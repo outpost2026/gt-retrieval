@@ -4,7 +4,7 @@
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![MCP](https://img.shields.io/badge/MCP-server-purple)](https://modelcontextprotocol.io)
-[![Tests](https://img.shields.io/badge/tests-97%2F97-green)](tests/)
+[![Tests](https://img.shields.io/badge/tests-100%2F100-green)](tests/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 <!-- gt-stats: entries=148 rules=125 source_version=25 -->
@@ -102,7 +102,7 @@ Dřív v tom případě vracel `GT-001, GT-002, GT-003` se skóre ~0,032 — ted
 | **Golden eval + ablace** | `python -m mcp_retrieval.eval` měří CZ/EN sadu, `--ablation` porovná varianty, `--perf` změří cold/warm latenci |
 | **Error handling** | Všechny tools mají try/except + validaci |
 | **Validace entry_id** | Regex `^GT-(GCP-)?\d{3}$` — žádný path traversal |
-| **97 testů** | Unit + integration + MCP contract + drift + portability testy |
+| **100 testů** | Unit + integration + MCP contract + drift + portability testy |
 | **Standalone** | Žádné vazby na workspace: kanonický dokument i update guide jsou vendored v `data/`, instalace i testy fungují z čistého clone |
 | **STDIO transport** | Kompatibilní s opencode, Claude, Cursor |
 
